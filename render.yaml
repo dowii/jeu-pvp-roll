@@ -1,6 +1,5 @@
-# Configuration Render.com
-# - free tier : le serveur s'endort après 15min d'inactivité
-# - se réveille en ~30s à la prochaine requête
+# Render Blueprint — DOIT être à la racine du repo (Render le cherche ici).
+# Définit le service serveur Colyseus, en pointant rootDir: server pour le code.
 services:
   - type: web
     name: jeu-pvp-roll-server
