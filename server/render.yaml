@@ -1,0 +1,15 @@
+# Configuration Render.com
+# - free tier : le serveur s'endort après 15min d'inactivité
+# - se réveille en ~30s à la prochaine requête
+services:
+  - type: web
+    name: jeu-pvp-roll-server
+    env: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,44 @@
+# Pipeline CI : à chaque push sur main
+# - Lint/build du client (vérifie que tout compile)
+# - Le déploiement réel se fait via les intégrations natives Vercel (client)
+#   et Render/Fly (serveur), qui écoutent directement le repo GitHub.
+
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: client/package-lock.json
+      - run: npm install
+      - run: npm run build
+
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
+      - run: npm install
+      - run: node -e "import('./src/index.js').catch(e => { console.error(e); process.exit(1); }); setTimeout(() => process.exit(0), 1500);"
+        # Smoke test : on importe l'entrée serveur et on tue le process après 1.5s.
+        # Vérifie qu'il n'y a pas d'erreur d'import / de syntaxe.

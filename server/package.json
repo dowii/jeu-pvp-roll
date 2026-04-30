@@ -1,0 +1,19 @@
+{
+  "name": "jeu-pvp-roll-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@colyseus/core": "~0.15.57",
+    "@colyseus/monitor": "~0.15.8",
+    "@colyseus/schema": "~2.0.37",
+    "@colyseus/ws-transport": "~0.15.3",
+    "colyseus": "~0.15.57",
+    "cors": "^2.8.5",
+    "express": "^4.19.0"
+  }
+}
